@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipt — Coffee and Pastry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <style>
+    .pdf-btn-wrap {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .receipt-pdf-btn {
+      flex: 1;
+      padding: 13px;
+      background: linear-gradient(135deg, #8B5E3C, #6B4226);
+      color: white;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .receipt-pdf-btn:hover { background: linear-gradient(135deg, #C4956A, #8B5E3C); transform: translateY(-1px); }
+    .receipt-pdf-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .receipt-pdf-btn.secondary {
+      background: linear-gradient(135deg, #2a1f10, #1a1208);
+      border: 1px solid rgba(212,168,83,0.3);
+      color: #D4A853;
+    }
+    .receipt-pdf-btn.secondary:hover { background: linear-gradient(135deg, #3a2a18, #2a1f10); }
+    .pdf-spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pdf-toast {
+      position: fixed;
+      top: 20px; left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #27AE60;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      z-index: 9999;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .pdf-toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="receipt-page">
+
+  <div class="pdf-toast" id="pdf-toast">✓ PDF saved to your downloads!</div>
+
+  <div class="receipt-container" id="receipt-wrapper">
+
+    <!-- Header -->
+    <div class="receipt-header">
+      <img src="images/logo.png" alt="Logo" class="receipt-logo" id="receipt-logo-img" crossorigin="anonymous" />
+      <div class="receipt-shop-name">Coffee &amp; Pastry</div>
+      <div class="receipt-subtitle">Official Receipt</div>
+      <div class="receipt-date-info">
+        <span id="receipt-date"></span> &nbsp;·&nbsp; <span id="receipt-time"></span>
+      </div>
+      <div class="receipt-order-id" id="receipt-order-id"></div>
+    </div>
+
+    <!-- Items Table -->
+    <div id="receipt-content">
+      <table class="receipt-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="text-center">Qty</th>
+            <th class="text-right">Price</th>
+            <th class="text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody id="receipt-items"></tbody>
+      </table>
+
+      <!-- Totals -->
+      <div class="receipt-totals">
+        <div class="receipt-total-row">
+          <span>Subtotal</span>
+          <span id="receipt-subtotal">₱0.00</span>
+        </div>
+        <div class="receipt-total-row grand">
+          <span>Total</span>
+          <span class="val" id="receipt-total">₱0.00</span>
+        </div>
+        <div class="receipt-total-row" style="color:#8B5E3C">
+          <span>Amount Received</span>
+          <span id="receipt-received">—</span>
+        </div>
+        <div class="receipt-total-row" style="color:#27AE60;font-weight:700">
+          <span class="receipt-change-label">Change</span>
+          <span id="receipt-change">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="receipt-footer">
+      <p>
+        Thank you for visiting!<br>
+        Please come again ☕<br>
+        <small>Coffee &amp; Pastry — Where Every Sip Tells a Story</small>
+      </p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="pdf-btn-wrap" id="action-btns">
+      <button class="receipt-pdf-btn" id="download-pdf-btn" onclick="downloadPDF()">
+        <div class="pdf-spinner" id="pdf-spinner"></div>
+        <span id="pdf-btn-label">⬇ Download PDF</span>
+      </button>
+      <button class="receipt-pdf-btn secondary" onclick="window.close()">✕ Close</button>
+    </div>
+
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/receipt.js"></script>
+</body>
+</html>

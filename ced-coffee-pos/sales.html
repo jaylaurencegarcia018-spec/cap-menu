@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales — Coffee and Pastry POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+<button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<div class="app-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="images/logo.png" alt="Coffee and Pastry Logo" class="sidebar-logo" />
+      <span class="brand-name">Coffee & Pastry</span>
+      <span class="brand-tagline">POS System</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-link">
+        <span class="nav-icon">🛒</span>
+        <span class="nav-label">Orders</span>
+      </a>
+      <a href="sales.html" class="nav-link active">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Sales</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <p>© 2025 Coffee & Pastry</p>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main-content">
+    <header class="topbar">
+      <h1 class="topbar-title">📊 Sales Report</h1>
+      <span style="font-size:0.82rem;color:var(--cream-dim)" id="today-label"></span>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Summary Cards -->
+      <div class="summary-cards">
+        <div class="summary-card">
+          <span class="card-icon">💰</span>
+          <span class="card-label">Today's Sales</span>
+          <span class="card-value" id="card-sales">₱0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="card-icon">📈</span>
+          <span class="card-label">Today's Profit</span>
+          <span class="card-value" id="card-profit">₱0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="card-icon">🧾</span>
+          <span class="card-label">Number of Orders</span>
+          <span class="card-value" id="card-orders">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="card-icon">☕</span>
+          <span class="card-label">Products Sold</span>
+          <span class="card-value" id="card-products">0</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="sales-controls">
+        <button class="btn-print-receipt" id="print-receipt-btn">⬇ Save as PDF</button>
+        <button class="btn-reset" id="reset-btn">🗑 Reset Today's Sales</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Product</th>
+              <th class="text-center">Qty</th>
+              <th class="text-right">Value (Cost)</th>
+              <th class="text-right">Sales</th>
+              <th class="text-right">Price</th>
+              <th class="text-right">Profit</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="sales-tbody">
+            <tr><td colspan="8" class="empty-table">No sales records yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- end page-content -->
+  </div><!-- end main-content -->
+</div><!-- end app-layout -->
+
+<!-- Reset Modal -->
+<div class="modal-backdrop" id="reset-modal">
+  <div class="reset-modal-box">
+    <div class="reset-modal-icon">⚠️</div>
+    <h2 class="reset-modal-title">Reset Today's Sales?</h2>
+    <p class="reset-modal-msg">Are you sure you want to delete today's sales?<br>This action <strong>cannot be undone</strong>.</p>
+    <div class="reset-modal-actions">
+      <button class="btn-reset-cancel" id="reset-cancel">Cancel</button>
+      <button class="btn-reset-confirm" id="reset-confirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/sales.js"></script>
+<script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebar-overlay').classList.toggle('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.remove('open');
+  }
+  document.getElementById('today-label').textContent = new Date().toLocaleDateString('en-PH', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+</script>
+</body>
+</html>
