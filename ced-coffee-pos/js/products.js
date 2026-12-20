@@ -48,8 +48,8 @@ const PRODUCTS = [
   { id: 43, category: "COOKIES", name: "Red Velvet", price: 43, cost: 23.09, image: "images/red velvet cookies.png" },
   // OTHERS
   { id: 29, category: "OTHERS", name: "Biscoff DCC", price: 85, cost: 35.36, image: "images/bisscoff DCC.png" },
-  { id: 44, category: "OTHERS", name: "Pistachio DCC", price: 90, cost: 42.26, image: "images/Pistachio DCC.png" },
-  { id: 30, category: "OTHERS", name: "MUSUBI", price: 50, cost: 30.42, image: "images/musubi.png" },
+  { id: 44, category: "OTHERS", name: "Pistachio DCC", price: 90, cost: 45.99, image: "images/Pistachio DCC.png" },
+  { id: 30, category: "OTHERS", name: "MUSUBI", price: 50, cost: 28.83, image: "images/musubi.png" },
   { id: 31, category: "OTHERS", name: "MUSUBI W/EGG", price: 55, cost: 35, image: "images/musubi with egg.png" },
   // ADD-ONS
   { id: 32, category: "ADD-ONS", name: "Extra Coffee", price: 15, cost: 10, image: "images/extra coffee.png" },
